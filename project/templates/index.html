@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDY-SMART</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Comfortaa', sans-serif;
+            margin: 0;
+            background-color: #f0f4f0;
+            color: #2c3e50;
+            overflow-x: hidden;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #7ea479;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #ff6b6b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #7ea479;
+            transform: translateY(-2px);
+        }
+
+        .btn-auth {
+            background: #7ea479;
+            color: white !important;
+            padding: 12px 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(126, 164, 121, 0.3);
+            text-decoration: none;
+        }
+
+        .page {
+            display: none;
+            padding: 40px 8%;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 0;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #636e72;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .hero-text h1 span {
+            color: #7ea479;
+        }
+
+        .hero-image {
+            flex: 1;
+            background: #a8c6a4;
+            height: 400px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Картинки внутри фичей */
+        .feature-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin: 15px 0;
+        }
+
+        .app-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .app-card {
+            background: white;
+            padding: 40px;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            border: 3px solid #f0f0f0;
+            border-radius: 25px;
+            padding: 25px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            outline: none;
+            margin-bottom: 25px;
+            resize: none;
+        }
+
+        textarea:focus {
+            border-color: #a8c6a4;
+        }
+
+        .result-box {
+            background: #f9f9f9;
+            border-radius: 25px;
+            padding: 30px;
+            min-height: 120px;
+            border: 2px dashed #ddd;
+            color: #2c3e50;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .profile-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+        }
+
+        .user-info {
+            background: white;
+            padding: 40px;
+            border-radius: 35px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .avatar-large {
+            width: 120px;
+            height: 120px;
+            background: #7ea479;
+            color: white;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .stat-badge {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 20px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-main {
+            background: #7ea479;
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-main:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(126, 164, 121, 0.4);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 50px;
+            border-radius: 40px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .modal-box input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .auth-toggle {
+            display: flex;
+            background: #f0f4f0;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            padding: 5px;
+        }
+
+        .auth-toggle span {
+            flex: 1;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .auth-toggle span.active-mode {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            color: #7ea479;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a class="logo" onclick="showPage('home')">EDU<span>.</span>SMART</a>
+        <div class="nav-links">
+            <a onclick="showPage('home')">Home</a>
+            <a onclick="showPage('app')">Study Hub</a>
+            <a onclick="showPage('about')">Features</a>
+            <a id="profile-btn" onclick="showPage('profile')" style="display: none;">My Profile</a>
+            <a id="login-nav" class="btn-auth" onclick="openLogin()">Get Started</a>
+        </div>
+    </nav>
+
+    <div id="home" class="page active">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>Meet your new <span>AI Mentor</span></h1>
+                <p>We turn overwhelming study materials into clear, interactive lessons. Upload your notes and let our
+                    AI handle the summarizing and quiz generation for you.</p>
+                <button id="hero-try-btn" class="btn-main" style="width: auto;" onclick="openLogin()">Try it for
+                    free -></button>
+            </div>
+            <div class="hero-image">🎓</div>
+        </div>
+    </div>
+
+    <div id="about" class="page">
+        <h1 style="text-align: center;">Why SmartTutor?</h1>
+        <div class="features">
+            <div class="feature-card">
+                <img src="https://cdn.dribbble.com/userupload/21388873/file/still-c6b5de86b2df699dbfff22e8ac681cb5.gif?resize=800x600"
+                    alt="Instant Breakdown">
+                <h3>Instant Breakdown</h3>
+                <p>No more re-reading chapters. Get the most important points extracted in seconds.</p>
+            </div>
+            <div class="feature-card">
+                <img src="https://quizgo.ru/storage/upload/blog/51/1.png" alt="Adaptive Quizzes">
+                <h3>Adaptive Quizzes</h3>
+                <p>Our system builds questions around your weak spots to ensure you actually learn.</p>
+            </div>
+            <div class="feature-card">
+                <img src="https://avatars.mds.yandex.net/i?id=041aa58b8bcc1047a7ff567629448cca29df7947-9181093-images-thumbs&n=13"
+                    alt="Smart Tracking">
+                <h3>Smart Tracking</h3>
+                <p>Visualize your progress and earn points as you master new topics.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="app" class="page">
+        <div id="app-locked" style="text-align: center; padding: 100px 0;">
+            <i style="font-size: 5rem; font-style: normal; display: block; margin-bottom: 20px;">🔒</i>
+            <h1>Authentication Required</h1>
+            <p>Please sign in to unlock the AI engine and start your session.</p>
+            <button class="btn-main" style="width: auto; margin-top: 20px;" onclick="openLogin()">Sign In / Sign
+                Up</button>
+        </div>
+
+        <div id="app-content" style="display: none;" class="app-container">
+            <div class="app-card">
+                <h2>Study Lab</h2>
+                <p>Paste any text, article, or notes below to begin:</p>
+                <textarea id="user-text" placeholder="e.g., 'Photosynthesis is the process...'"></textarea>
+                <button id="analyze-btn" class="btn-main" onclick="processAI()">Analyze Content</button>
+            </div>
+
+            <div class="app-card">
+                <h2>AI Summary</h2>
+                <div class="result-box" id="summary-box">Your generated summary will appear here...</div>
+            </div>
+
+            <div class="app-card">
+                <h2>Practice Quiz</h2>
+                <div id="score-container"
+                    style="display:none; margin-bottom: 20px; padding: 20px; border-radius: 20px; background: #fff; text-align: center; border: 3px solid #7ea479;">
+                    <h3 style="margin:0;">Result: <span id="user-score">0</span> / <span id="total-score">0</span>
+                    </h3>
+                    <button class="btn-main" style="width:auto; margin-top:10px; background:#ff6b6b;"
+                        onclick="processAI()">RETRY TEST</button>
+                </div>
+                <div class="result-box" id="quiz-box">Testing questions will appear here...</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="profile" class="page">
+        <div class="profile-container">
+            <div class="user-info">
+                <div class="avatar-large" id="p-avatar">?</div>
+                <h2 id="p-email">user@mail.com</h2>
+                <p>Level: Explorer</p>
+                <button class="btn-main" style="background: #ff6b6b; margin-top: 20px;"
+                    onclick="logout()">Logout</button>
+            </div>
+            <div class="user-info" style="text-align: left;">
+                <h2>Achievements</h2>
+                <div class="stat-badge"><span>Modules Finished</span><strong id="stat-modules">0</strong></div>
+                <div class="stat-badge"><span>Average Accuracy</span><strong id="stat-accuracy">0%</strong></div>
+                <div class="stat-badge"><span>Active Streak</span><strong id="stat-streak">1 day</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-box">
+            <div class="auth-toggle">
+                <span id="tab-login" class="active-mode" onclick="setAuthMode('login')">Login</span>
+                <span id="tab-reg" onclick="setAuthMode('reg')">Registration</span>
+            </div>
+            <h2 id="modal-title">Welcome Back</h2>
+            <input type="email" id="email-in" placeholder="Email">
+            <input type="password" id="pass-in" placeholder="Password">
+            <button class="btn-main" id="auth-btn" onclick="handleAuth()">Sign In</button>
+            <p style="margin-top: 20px; font-size: 0.9rem; color: gray; cursor: pointer;" onclick="closeLogin()">Cancel
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Глобальные переменные
+        var activeUser = localStorage.getItem('activeUser') || null;
+        var currentAuthMode = 'login';
+        var correctAnswers = {};
+        var userAnswers = {};
+        var totalQuestions = 0;
+
+        window.onload = function () {
+            updateUI();
+            updateProfileUI();
+        };
+
+        // --- НАВИГАЦИЯ ---
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            var target = document.getElementById(id);
+            if (target) target.classList.add('active');
+            if (id === 'app') checkAuth();
+            window.scrollTo(0, 0);
+        }
+
+        function updateUI() {
+            var isLogged = !!activeUser;
+            document.getElementById('profile-btn').style.display = isLogged ? 'block' : 'none';
+            document.getElementById('login-nav').style.display = isLogged ? 'none' : 'block';
+            document.getElementById('hero-try-btn').style.display = isLogged ? 'none' : 'inline-block';
+            if (isLogged) {
+                document.getElementById('p-email').innerText = activeUser;
+                document.getElementById('p-avatar').innerText = activeUser[0].toUpperCase();
+                checkAuth();
+            }
+        }
+
+        function checkAuth() {
+            var isLogged = !!activeUser;
+            document.getElementById('app-locked').style.display = isLogged ? 'none' : 'block';
+            document.getElementById('app-content').style.display = isLogged ? 'flex' : 'none';
+        }
+
+        // --- АУТЕНТИФИКАЦИЯ ---
+        function openLogin() { document.getElementById('loginModal').style.display = 'flex'; }
+        function closeLogin() { document.getElementById('loginModal').style.display = 'none'; }
+
+        function setAuthMode(mode) {
+            currentAuthMode = mode;
+            document.getElementById('tab-login').className = (mode === 'login') ? 'active-mode' : '';
+            document.getElementById('tab-reg').className = (mode === 'reg') ? 'active-mode' : '';
+            document.getElementById('modal-title').innerText = (mode === 'login') ? 'Welcome Back' : 'Join Us';
+            document.getElementById('auth-btn').innerText = (mode === 'login') ? 'Sign In' : 'Create Account';
+        }
+
+        function handleAuth() {
+            var email = document.getElementById('email-in').value;
+            var pass = document.getElementById('pass-in').value;
+            if (!email || !pass) return alert("Please fill in all fields");
+
+            if (currentAuthMode === 'reg') {
+                localStorage.setItem('user_pwd_' + email, pass);
+                alert("Account created! Now you can sign in.");
+                setAuthMode('login');
+            } else {
+                var savedPass = localStorage.getItem('user_pwd_' + email);
+                if (savedPass === pass) {
+                    activeUser = email;
+                    localStorage.setItem('activeUser', activeUser);
+                    updateUI();
+                    updateProfileUI();
+                    closeLogin();
+                    showPage('app');
+                } else {
+                    alert("Invalid email or password");
+                }
+            }
+        }
+
+        function logout() {
+            activeUser = null;
+            localStorage.removeItem('activeUser');
+            updateUI();
+            showPage('home');
+        }
+
+        // --- ЛОГИКА ПРОГРЕССА ---
+        function saveProgress(score, total) {
+            if (!activeUser) return;
+            var stats = JSON.parse(localStorage.getItem('stats_' + activeUser)) || { modules: 0, correct: 0, total: 0, streak: 1, lastDate: "" };
+
+            stats.modules += 1;
+            stats.correct += score;
+            stats.total += total;
+
+            var today = new Date().toDateString();
+            if (stats.lastDate !== today) {
+                if (stats.lastDate !== "") stats.streak += 1;
+                stats.lastDate = today;
+            }
+
+            localStorage.setItem('stats_' + activeUser, JSON.stringify(stats));
+            updateProfileUI();
+        }
+
+        function updateProfileUI() {
+            if (!activeUser) return;
+            var stats = JSON.parse(localStorage.getItem('stats_' + activeUser)) || { modules: 0, correct: 0, total: 0, streak: 1 };
+            document.getElementById('stat-modules').innerText = stats.modules;
+            document.getElementById('stat-streak').innerText = stats.streak + " days";
+            var acc = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+            document.getElementById('stat-accuracy').innerText = acc + "%";
+        }
+
+        // --- ВЗАИМОДЕЙСТВИЕ С ИИ ---
+        function normalize(text) {
+            if (!text) return "";
+            let firstChar = text.trim()[0].toUpperCase();
+            return firstChar.replace('А', 'A').replace('В', 'B').replace('С', 'C');
+        }
+
+        async function processAI() {
+            var text = document.getElementById('user-text').value;
+            if (!text) return alert("Paste text first!");
+
+            var btn = document.getElementById('analyze-btn');
+            btn.innerText = "AI is thinking...";
+            btn.disabled = true;
+
+            document.getElementById('summary-box').innerText = "Analyzing...";
+            document.getElementById('quiz-box').innerText = "Preparing questions...";
+            document.getElementById('score-container').style.display = 'none';
+
+            try {
+                var res = await fetch('/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: text })
+                });
+                var result = await res.json();
+
+                if (result.success) {
+                    var parts = result.data.split("|||");
+                    document.getElementById('summary-box').innerText = parts[0].trim();
+
+                    correctAnswers = {};
+                    var keys = (parts[2] || "").split(',');
+                    keys.forEach(item => {
+                        var pair = item.split(':');
+                        if (pair.length === 2) {
+                            correctAnswers[pair[0].trim()] = pair[1].trim();
+                        }
+                    });
+
+                    renderQuiz(parts[1]);
+                } else {
+                    alert(result.error);
+                }
+            } catch (e) {
+                alert("Server connection error!");
+            } finally {
+                btn.innerText = "Analyze Content";
+                btn.disabled = false;
+            }
+        }
+
+        function renderQuiz(quizText) {
+            var container = document.getElementById('quiz-box');
+            container.innerHTML = "";
+            totalQuestions = 0;
+            userAnswers = {};
+
+            var qBlocks = quizText.split(/(?=\[Q\]|\[O\])/g);
+
+            qBlocks.forEach(blockText => {
+                blockText = blockText.trim();
+                if (!blockText) return;
+
+                totalQuestions++;
+                var isChoice = blockText.includes("[Q]");
+
+                var questionTitle = blockText
+                    .replace("[Q]", "").replace("[O]", "")
+                    .split(/[A-C][).]/)[0].trim();
+
+                var qDiv = document.createElement('div');
+                qDiv.id = "q-block-" + totalQuestions;
+                qDiv.className = "app-card";
+                qDiv.style.cssText = "margin-bottom:20px; border:3px solid #f0f0f0; padding:20px; border-radius:25px;";
+
+                if (isChoice) {
+                    qDiv.innerHTML = `<p><b>${totalQuestions}. ${questionTitle}</b></p><div class='opts-box'></div>`;
+                    var optsContainer = qDiv.querySelector('.opts-box');
+
+                    var optRegex = /([A-C][).].+?)(?=[A-C][).]|$)/gs;
+                    var match;
+                    while ((match = optRegex.exec(blockText)) !== null) {
+                        let optionText = match[1].trim();
+                        let letter = normalize(optionText);
+
+                        let btn = document.createElement('button');
+                        btn.innerText = optionText;
+                        btn.className = "quiz-opt-btn";
+                        btn.dataset.letter = letter;
+                        btn.dataset.qNum = totalQuestions;
+                        btn.style.cssText = "display:block; width:100%; text-align:left; margin:10px 0; background:white; color:#333; border:2px solid #eee; padding:12px; border-radius:15px; cursor:pointer;";
+
+                        btn.onclick = function () {
+                            qDiv.querySelectorAll('.quiz-opt-btn').forEach(b => {
+                                b.style.background = "white";
+                                b.style.borderColor = "#eee";
+                            });
+                            this.style.borderColor = "#7ea479";
+                            this.style.background = "#f0f4f0";
+                            userAnswers[this.dataset.qNum] = this.dataset.letter;
+                        };
+                        optsContainer.appendChild(btn);
+                    }
+                } else {
+                    qDiv.innerHTML = `<p><b>${totalQuestions}. ${questionTitle}</b></p>
+                              <input type='text' class='open-input' id='input-ans-${totalQuestions}' 
+                              placeholder='Type your answer here...'
+                              style='width:100%; padding:15px; border-radius:15px; border:2px solid #eee; outline:none;'>`;
+                }
+                container.appendChild(qDiv);
+            });
+
+            if (totalQuestions > 0) {
+                var checkBtn = document.createElement('button');
+                checkBtn.innerText = "Check My Answers";
+                checkBtn.className = "btn-main";
+                checkBtn.style.marginTop = "20px";
+                checkBtn.onclick = finishQuiz;
+                container.appendChild(checkBtn);
+            }
+        }
+
+        async function finishQuiz() {
+            let score = 0;
+            let openChecks = [];
+
+            // Блокируем кнопку, чтобы не спамить запросами
+            const checkBtn = document.querySelector("#quiz-box .btn-main");
+            if (checkBtn) {
+                checkBtn.disabled = true;
+                checkBtn.innerText = "Checking...";
+            }
+
+            for (let i = 1; i <= totalQuestions; i++) {
+                let block = document.getElementById("q-block-" + i);
+                let input = document.getElementById("input-ans-" + i);
+                let key = (correctAnswers[i] || "").trim();
+
+                // --- ОТКРЫТЫЕ ВОПРОСЫ ---
+                if (input) {
+                    let userVal = input.value.trim();
+
+                    if (!userVal) {
+                        input.style.borderColor = "#dc3545";
+                        input.style.background = "#f8d7da";
+                        continue;
+                    }
+
+                    // Ждем 1 секунду перед каждым запросом к ИИ (защита от ошибки 429)
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+
+                    // Сохраняем промис и обрабатываем результат внутри
+                    let checkPromise = fetch('/check_open', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            question: block.querySelector('p').innerText,
+                            reference: key,
+                            user_answer: userVal
+                        })
+                    })
+                        .then(res => res.json())
+                        .then(data => {
+                            let result = data.result;
+
+                            if (result.startsWith("CORRECT")) {
+                                score += 1; // Используем += для надежности
+                                input.style.borderColor = "#28a745";
+                                input.style.background = "#d4edda";
+                            }
+                            else if (result.startsWith("PARTIAL")) {
+                                score += 0.5;
+                                input.style.borderColor = "#ffc107";
+                                input.style.background = "#fff3cd";
+                            }
+                            else {
+                                input.style.borderColor = "#dc3545";
+                                input.style.background = "#f8d7da";
+                            }
+
+                            let tip = document.createElement('div');
+                            tip.style.cssText = "font-size:0.8rem; margin-top:5px; font-weight:bold; color:#555;";
+                            tip.innerText = result;
+                            block.appendChild(tip);
+                        });
+
+                    openChecks.push(checkPromise);
+                }
+
+                // --- ТЕСТЫ A B C ---
+                else {
+                    let selected = userAnswers[i] || "";
+                    let normalizedKey = normalize(key);
+                    let btns = block.querySelectorAll('.quiz-opt-btn');
+
+                    btns.forEach(btn => {
+                        let btnLetter = btn.dataset.letter;
+
+                        if (btnLetter === normalizedKey) {
+                            btn.style.background = "#d4edda";
+                            btn.style.borderColor = "#28a745";
+                        }
+
+                        if (selected === btnLetter && selected !== normalizedKey) {
+                            btn.style.background = "#f8d7da";
+                            btn.style.borderColor = "#dc3545";
+                        }
+                    });
+
+                    if (selected === normalizedKey) score++;
+                }
+            }
+
+            // ⏳ ЖДЁМ ВСЕ ОТВЕТЫ ИИ ПРЕЖДЕ ЧЕМ ВЫВЕСТИ ИТОГ
+            await Promise.all(openChecks);
+
+            // Выводим финальный результат
+            document.getElementById('user-score').innerText = Math.round(score * 10) / 10; // Округляем до 1 знака
+            document.getElementById('total-score').innerText = totalQuestions;
+            document.getElementById('score-container').style.display = 'block';
+
+            if (checkBtn) {
+                checkBtn.disabled = false;
+                checkBtn.innerText = "Check My Answers";
+            }
+
+            saveProgress(Math.round(score), totalQuestions);
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>
